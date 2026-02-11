@@ -104,9 +104,6 @@ export default function AnimatedBackground({ mood }: { mood: Mood }) {
       {themeId === "moonlight" && (
         <div className="absolute inset-0 bg-star-dust opacity-40" />
       )}
-      {themeId === "cosmic" && (
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(0,255,240,0.15),transparent,rgba(57,246,255,0.2))] opacity-60" />
-      )}
       {!reduceMotion && <ParticleCanvas variant="petal" />}
 
       <motion.div
