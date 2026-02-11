@@ -33,7 +33,19 @@ export default function CrownBadge({ streakDays }: { streakDays: number }) {
         transition={{ duration: 4, repeat: Infinity }}
         title={`Earned for ${streakDays}-day streak`}
       >
-        <span className="text-2xl">👑</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-8 w-8 text-white/90"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 8l4 4 5-7 5 7 4-4v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z" />
+          <path d="M5 18h14" />
+        </svg>
         {isUpgrade && (
           <motion.span
             className="absolute inset-0 rounded-3xl"
@@ -47,7 +59,22 @@ export default function CrownBadge({ streakDays }: { streakDays: number }) {
       </motion.div>
 
       <div>
-        <p className="text-xs uppercase tracking-[0.3em] text-muted">Crown Tier</p>
+        <div className="label-row">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-4 w-4 text-muted"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4 18h16" />
+            <path d="M6 18l2-8 4 4 4-4 2 8" />
+          </svg>
+          <span className="label">Crown Tier</span>
+        </div>
         <p className="text-lg font-semibold text-ink">
           {tier.name} · {streakDays} days
         </p>
@@ -56,7 +83,7 @@ export default function CrownBadge({ streakDays }: { streakDays: number }) {
 
       {isUpgrade && (
         <motion.div
-          className="absolute -top-6 right-0 rounded-full bg-accent/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink"
+          className="absolute -top-6 right-0 rounded-full bg-accent/40 px-4 py-2 text-xs font-semibold text-ink"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}

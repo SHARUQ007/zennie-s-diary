@@ -19,7 +19,7 @@ export default function CuteLineCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <p className="text-xs uppercase tracking-[0.3em] text-muted">Today&apos;s Note</p>
+      <p className="text-[11px] font-semibold text-muted/80">Today&apos;s Note</p>
       <p className="mt-4 font-script text-2xl text-ink">
         <span className="typewriter">{line}</span>
       </p>

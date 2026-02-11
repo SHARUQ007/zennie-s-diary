@@ -3,9 +3,9 @@
 export const sheetConfig = {
   sheetId: "1G5CVMXfkDQs5lOYXWDKeSTITIcpz0CLlbf77Q--dwCw",
   tabs: {
-    progress: "progress",
+    progress: "Progress",
     subjects: "subjects",
-    cuteLines: "cuteLines",
-    dailyLog: "dailyLog"
+    moods: "mood",
+    messages: "message"
   }
 } as const;

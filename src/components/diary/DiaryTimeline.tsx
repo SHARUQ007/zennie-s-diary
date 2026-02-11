@@ -1,7 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { DailyLogEntry } from "@/data/progressData";
+import type { DailyLogEntry } from "@data/progressData";
+
+function formatDisplayDate(value: string) {
+  const parts = value.split("-").map((part) => part.trim());
+  if (parts.length !== 3) return value;
+  let year = 0;
+  let month = 0;
+  let day = 0;
+  if (parts[0].length === 4) {
+    year = Number(parts[0]);
+    month = Number(parts[1]);
+    day = Number(parts[2]);
+  } else {
+    day = Number(parts[0]);
+    month = Number(parts[1]);
+    year = Number(parts[2]);
+  }
+  if (![year, month, day].every((num) => Number.isFinite(num))) return value;
+  const mm = String(month).padStart(2, "0");
+  const dd = String(day).padStart(2, "0");
+  return `${mm}-${dd}-${year}`;
+}
 
 export default function DiaryTimeline({ entries }: { entries?: DailyLogEntry[] }) {
   if (!entries || entries.length === 0) {
@@ -24,7 +45,24 @@ export default function DiaryTimeline({ entries }: { entries?: DailyLogEntry[] }
           transition={{ duration: 0.4 }}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs uppercase tracking-[0.3em] text-muted">{entry.date}</p>
+            <div className="label-row">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4 text-muted"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 6h16" />
+                <path d="M7 3v6" />
+                <path d="M17 3v6" />
+                <rect x="4" y="6" width="16" height="14" rx="2" />
+              </svg>
+              <span className="label">{formatDisplayDate(entry.date)}</span>
+            </div>
             <span className="rounded-full bg-accent/20 px-3 py-1 text-xs text-ink">
               {entry.solved} solved
             </span>

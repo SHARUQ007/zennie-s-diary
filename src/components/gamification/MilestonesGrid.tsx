@@ -30,7 +30,7 @@ export default function MilestonesGrid() {
               whileTap={{ scale: 0.98 }}
             >
               <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-muted">
+                <p className="text-[11px] font-semibold text-muted/80">
                   {Math.round(milestone.pct * 100)}%
                 </p>
                 <p className="text-lg font-semibold">{milestone.name}</p>
@@ -62,7 +62,7 @@ export default function MilestonesGrid() {
       <Modal isOpen={!!active} onClose={() => setActiveId(null)}>
         {active && (
           <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[0.3em] text-muted">Milestone</p>
+            <p className="text-[11px] font-semibold text-muted/80">Milestone</p>
             <h3 className="text-2xl font-semibold text-ink">{active.name}</h3>
             <p className="text-sm text-muted">
               Unlocks at {Math.round(active.pct * 100)}% overall progress.
@@ -72,7 +72,7 @@ export default function MilestonesGrid() {
             </div>
             <button
               onClick={() => setActiveId(null)}
-              className="rounded-full bg-accent/20 px-5 py-2 text-xs uppercase tracking-[0.2em] text-ink"
+              className="rounded-full bg-accent/20 px-5 py-2 text-xs font-semibold text-ink"
             >
               Close
             </button>

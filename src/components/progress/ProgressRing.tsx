@@ -9,6 +9,7 @@ export default function ProgressRing({ value }: { value: number }) {
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - value * circumference;
   const reduceMotion = useReducedMotion();
+  const isComplete = value >= 0.999;
 
   return (
     <div className="relative flex h-44 w-44 items-center justify-center">
@@ -22,7 +23,7 @@ export default function ProgressRing({ value }: { value: number }) {
           cy={size / 2}
         />
         <motion.circle
-          stroke="var(--accent)"
+          stroke="var(--mood)"
           fill="transparent"
           strokeWidth={stroke}
           strokeLinecap="round"
@@ -36,9 +37,14 @@ export default function ProgressRing({ value }: { value: number }) {
           transition={{ duration: 0.8, ease: "easeOut" }}
         />
       </svg>
+      <div className="absolute inset-7 rounded-full border border-white/10 bg-black/10" />
       <div className="absolute flex flex-col items-center text-center">
-        <span className="text-xs uppercase tracking-[0.3em] text-muted">Today</span>
-        <span className="text-2xl font-semibold text-ink">{Math.round(value * 100)}%</span>
+        <span className="text-[10px] font-semibold text-muted/80">
+          {isComplete ? "Complete" : "Today"}
+        </span>
+        <span className="mt-1 text-3xl font-semibold text-ink">
+          {Math.round(value * 100)}%
+        </span>
       </div>
     </div>
   );

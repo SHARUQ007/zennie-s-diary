@@ -1,17 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState<T>(() => {
-    if (typeof window === "undefined") return initialValue;
-    try {
-      const item = window.localStorage.getItem(key);
-      return item ? (JSON.parse(item) as T) : initialValue;
-    } catch {
-      return initialValue;
-    }
-  });
+  const initialRef = useRef(initialValue);
+  const [storedValue, setStoredValue] = useState<T>(initialRef.current);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -19,11 +12,13 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
       const item = window.localStorage.getItem(key);
       if (item) {
         setStoredValue(JSON.parse(item) as T);
+      } else {
+        setStoredValue(initialRef.current);
       }
     } catch {
-      setStoredValue(initialValue);
+      setStoredValue(initialRef.current);
     }
-  }, [key, initialValue]);
+  }, [key]);
 
   const setValue = (value: T) => {
     setStoredValue(value);

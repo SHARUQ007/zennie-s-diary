@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { SubjectProgress } from "@/data/progressData";
+import type { SubjectProgress } from "@data/progressData";
 
 export default function SubjectCard({ subject }: { subject: SubjectProgress }) {
   const reduceMotion = useReducedMotion();
@@ -15,7 +15,23 @@ export default function SubjectCard({ subject }: { subject: SubjectProgress }) {
     >
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-muted">{subject.name}</p>
+          <div className="label-row">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4 text-muted"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 4h14v16H5z" />
+              <path d="M8 8h8" />
+              <path d="M8 12h8" />
+            </svg>
+            <span className="label">{subject.name}</span>
+          </div>
           <p className="mt-2 text-lg font-semibold text-ink">
             {subject.solved} / {subject.target}
           </p>

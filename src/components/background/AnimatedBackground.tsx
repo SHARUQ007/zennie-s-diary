@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "@/lib/theme";
-import { useMilestonesContext } from "@/lib/milestones";
-import type { Mood } from "@/data/progressData";
+import type { Mood } from "@data/progressData";
 
 function ParticleCanvas({ variant }: { variant: "petal" | "dust" }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -74,14 +73,7 @@ function ParticleCanvas({ variant }: { variant: "petal" | "dust" }) {
 
 export default function AnimatedBackground({ mood }: { mood: Mood }) {
   const { themeId } = useTheme();
-  const { unlocked } = useMilestonesContext();
   const reduceMotion = useReducedMotion();
-
-  const showSpark = unlocked.includes("spark-start");
-  const showPetal = unlocked.includes("petal-drift");
-  const showAurora = unlocked.includes("aurora-sky");
-  const showGolden = unlocked.includes("golden-hour");
-  const showFinale = unlocked.includes("grand-finale");
 
   const moodGlow =
     mood === "calm"
@@ -115,36 +107,7 @@ export default function AnimatedBackground({ mood }: { mood: Mood }) {
       {themeId === "cosmic" && (
         <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(0,255,240,0.15),transparent,rgba(57,246,255,0.2))] opacity-60" />
       )}
-      {themeId === "cafe" && !reduceMotion && <ParticleCanvas variant="dust" />}
-
-      {showSpark && (
-        <motion.div
-          className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.55)_0.5px,transparent_1px)] opacity-30"
-          animate={{ opacity: reduceMotion ? 0.2 : 0.4 }}
-        />
-      )}
-      {showPetal && !reduceMotion && <ParticleCanvas variant="petal" />}
-      {showAurora && (
-        <motion.div
-          className="absolute inset-x-0 top-0 h-[55vh] bg-[radial-gradient(ellipse_at_top,rgba(120,255,245,0.35),transparent_70%)]"
-          animate={reduceMotion ? {} : { opacity: [0.4, 0.7, 0.4] }}
-          transition={{ duration: 8, repeat: Infinity }}
-        />
-      )}
-      {showGolden && (
-        <motion.div
-          className="absolute inset-0 bg-[conic-gradient(from_180deg_at_50%_20%,rgba(255,214,120,0.2),transparent_40%)]"
-          animate={reduceMotion ? {} : { opacity: [0.2, 0.6, 0.2] }}
-          transition={{ duration: 10, repeat: Infinity }}
-        />
-      )}
-      {showFinale && (
-        <motion.div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(255,255,255,0.25),transparent_60%)]"
-          animate={reduceMotion ? {} : { opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: 6, repeat: Infinity }}
-        />
-      )}
+      {!reduceMotion && <ParticleCanvas variant="petal" />}
 
       <motion.div
         className="absolute inset-0"

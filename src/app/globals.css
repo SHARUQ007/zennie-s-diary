@@ -14,6 +14,8 @@
   --border: rgba(133, 155, 255, 0.25);
   --highlight: rgba(255,255,255,0.18);
   --texture: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06), transparent 40%);
+  --mood: rgba(147, 168, 255, 0.6);
+  --mood-soft: rgba(147, 168, 255, 0.25);
 }
 
 * {
@@ -25,6 +27,37 @@ body {
   background: var(--background);
   color: var(--ink);
   letter-spacing: 0.01em;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-row svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .typewriter {

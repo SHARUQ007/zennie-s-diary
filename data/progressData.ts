@@ -14,7 +14,7 @@
   - cuteLines (keep at least 40 lines)
 */
 
-export type Mood = "calm" | "stressed" | "confident" | "tired" | "excited";
+export type Mood = "calm" | "stressed" | "confident" | "tired" | "excited" | "happy" | "sad" | "anxious";
 
 export interface SubjectProgress {
   name: string;
@@ -34,6 +34,9 @@ export interface ProgressData {
   solvedTotal: number;
   targetToday: number;
   solvedToday: number;
+  todayTargetTotal?: number;
+  todaySolvedTotal?: number;
+  todaySubjects?: SubjectProgress[];
   streakDays: number;
   mood: Mood;
   messageFromSharuq: string;
@@ -43,7 +46,7 @@ export interface ProgressData {
 }
 
 export const progressData: ProgressData = {
-  date: "2026-02-11",
+  date: "02-11-2026",
   targetTotalQuestions: 1200,
   solvedTotal: 486,
   targetToday: 25,
@@ -106,8 +109,8 @@ export const progressData: ProgressData = {
     "You are the reason this feels warm."
   ],
   dailyLog: [
-    { date: "2026-02-09", solved: 21, note: "Felt steady, solved a tricky set." },
-    { date: "2026-02-10", solved: 24, note: "Quick warm-up, strong finish." },
-    { date: "2026-02-11", solved: 18, note: "Balanced pace, calm focus." }
+    { date: "02-09-2026", solved: 21, note: "Felt steady, solved a tricky set." },
+    { date: "02-10-2026", solved: 24, note: "Quick warm-up, strong finish." },
+    { date: "02-11-2026", solved: 18, note: "Balanced pace, calm focus." }
   ]
 };

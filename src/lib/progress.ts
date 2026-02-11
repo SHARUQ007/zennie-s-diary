@@ -1,4 +1,4 @@
-import type { ProgressData } from "@/data/progressData";
+import type { ProgressData } from "@data/progressData";
 
 export const milestoneThresholds = [
   { id: "spark-start", name: "Spark Start", pct: 0.1, effect: "Sparkles" },
@@ -21,11 +21,11 @@ export function getTodayPct(data: ProgressData) {
 export type CrownTierId = "bronze" | "silver" | "gold" | "diamond" | "legend";
 
 const crownTiers = [
-  { id: "bronze" as const, name: "Bronze", minDays: 3 },
-  { id: "silver" as const, name: "Silver", minDays: 7 },
-  { id: "gold" as const, name: "Gold", minDays: 14 },
-  { id: "diamond" as const, name: "Diamond", minDays: 30 },
-  { id: "legend" as const, name: "Legend", minDays: 60 }
+  { id: "bronze" as const, name: "Bronze", minDays: 2 },
+  { id: "silver" as const, name: "Silver", minDays: 4 },
+  { id: "gold" as const, name: "Gold", minDays: 7 },
+  { id: "diamond" as const, name: "Diamond", minDays: 15 },
+  { id: "legend" as const, name: "Legend", minDays: 30 }
 ];
 
 export function getCrownTier(streakDays: number) {
@@ -37,7 +37,16 @@ export function getCrownTier(streakDays: number) {
 
 export function getDailyCuteLine(date: string, cuteLines: string[]) {
   if (!cuteLines.length) return "";
-  const [year, month, day] = date.split("-").map(Number);
+  const parts = date.split("-").map((part) => Number(part.trim()));
+  if (parts.length !== 3 || parts.some((value) => !Number.isFinite(value))) return "";
+  let year = 0;
+  let month = 0;
+  let day = 0;
+  if (String(parts[0]).length === 4) {
+    [year, month, day] = parts;
+  } else {
+    [month, day, year] = parts;
+  }
   const dateUtc = new Date(Date.UTC(year, month - 1, day));
   const start = new Date(Date.UTC(year, 0, 0));
   const diffDays = Math.floor((dateUtc.getTime() - start.getTime()) / 86400000);
