@@ -1,6 +1,9 @@
-import { progressData } from "@/data/progressData";
+"use client";
+
 import JourneyView from "@/components/pages/JourneyView";
+import { useProgressData } from "@/lib/progressDataContext";
 
 export default function JourneyPage() {
-  return <JourneyView data={progressData} />;
+  const { data } = useProgressData();
+  return <JourneyView data={data} />;
 }

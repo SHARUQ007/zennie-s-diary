@@ -1,6 +1,6 @@
 # Zennie’s Diary
 
-A highly animated, premium personal exam tracker built for Zenish (“Zennie”). Fully static, Vercel-ready, and powered by a single editable data object.
+A highly animated, premium personal exam tracker built for Zenish (“Zennie”). Fully static, Vercel-ready, and powered by a public Google Sheet.
 
 ## Local Development
 
@@ -23,19 +23,29 @@ npm run build
 3. Use the default Next.js settings.
 4. Deploy.
 
-## Daily Update Instructions (Edit Only One File)
+## Data Source (Google Sheets)
 
-**Edit this file only:** `data/progressData.ts`
+The app reads data from this public sheet:
+- `data/sheetConfig.ts`
 
-Update the values inside `progressData` every day:
-- `date` (YYYY-MM-DD)
-- `solvedToday` / `targetToday`
-- `solvedTotal` / `targetTotalQuestions`
-- `streakDays`
-- `mood`
-- `messageFromSharuq`
-- `subjects` (solved / target)
-- `dailyLog` (optional)
-- `cuteLines` (keep at least 40 lines)
+### Required Tabs and Columns
 
-No other files need to change.
+Create **four tabs** with the exact names below:
+
+1. `progress` (single row)
+   - Columns: `date`, `targetTotalQuestions`, `solvedTotal`, `targetToday`, `solvedToday`, `streakDays`, `mood`, `messageFromSharuq`
+2. `subjects`
+   - Columns: `name`, `target`, `solved`
+3. `cuteLines`
+   - Column: `line` (at least 40 rows)
+4. `dailyLog`
+   - Columns: `date`, `solved`, `note`
+
+If any tab is empty or missing, the app falls back to `data/progressData.ts`.
+
+## Daily Update Instructions
+
+Update the Google Sheet only. The site pulls changes automatically.
+
+For local fallback values (used only if the sheet is empty):
+- Edit `data/progressData.ts`

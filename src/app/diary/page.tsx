@@ -1,6 +1,9 @@
-import { progressData } from "@/data/progressData";
+"use client";
+
 import DiaryView from "@/components/pages/DiaryView";
+import { useProgressData } from "@/lib/progressDataContext";
 
 export default function DiaryPage() {
-  return <DiaryView data={progressData} />;
+  const { data } = useProgressData();
+  return <DiaryView data={data} />;
 }

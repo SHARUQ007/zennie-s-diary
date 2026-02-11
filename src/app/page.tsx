@@ -1,6 +1,9 @@
-import { progressData } from "@/data/progressData";
+"use client";
+
 import HomeView from "@/components/pages/HomeView";
+import { useProgressData } from "@/lib/progressDataContext";
 
 export default function HomePage() {
-  return <HomeView data={progressData} />;
+  const { data } = useProgressData();
+  return <HomeView data={data} />;
 }

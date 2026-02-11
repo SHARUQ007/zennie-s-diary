@@ -1,6 +1,7 @@
 /*
   EDIT THIS OBJECT DAILY – NOTHING ELSE NEEDS TO CHANGE
 
+  This file is used only as a fallback if the Google Sheet is empty.
   Update ONLY the values inside `progressData` below. Keep the shape the same.
   - date: YYYY-MM-DD
   - solvedToday / targetToday
